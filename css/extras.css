@@ -1,0 +1,702 @@
+/* ═══════════════════════════════════════════════════════
+   EXTRAS.CSS — Gallery polaroids, video cards, journey
+               chapters, finale extras, page CTAs
+   ═══════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────
+   PAGE HERO OVERRIDES
+───────────────────────────────────────── */
+.page-hero {
+  padding-top: calc(var(--nav-height) + 3rem);
+  padding-bottom: 4rem;
+  padding-inline: var(--container-pad);
+}
+
+.page-hero .hero-title {
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  margin-bottom: 1rem;
+}
+
+.page-hero .hero-title em {
+  color: var(--accent-rose);
+  font-style: italic;
+}
+
+.page-hero .hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  margin-bottom: 0;
+}
+
+/* ─────────────────────────────────────
+   PAGE CTA (shared bottom CTA on each page)
+───────────────────────────────────────── */
+.page-cta-section {
+  padding: var(--section-gap) 0;
+}
+
+.page-cta-inner {
+  padding: 3rem;
+  text-align: center;
+  max-width: 640px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.page-cta-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-rose);
+  font-weight: 500;
+}
+
+.page-cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  color: var(--text-primary);
+}
+
+.page-cta-desc {
+  color: var(--text-secondary);
+  max-width: 42ch;
+  line-height: 1.7;
+}
+
+/* ─────────────────────────────────────
+   JOURNEY — CHAPTER OVERVIEW CARDS
+───────────────────────────────────────── */
+.chapters-overview {
+  padding: 2rem 0 var(--section-gap);
+}
+
+.chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.chapter-card {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-decoration: none;
+  transition: all 0.3s var(--ease-spring);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.chapter-card:focus-visible {
+  outline: 2px solid var(--accent-rose);
+}
+
+.chapter-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.chapter-num {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-rose);
+  font-weight: 500;
+}
+
+.chapter-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.chapter-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ─────────────────────────────────────
+   JOURNEY — CHAPTER SECTION HEADERS
+───────────────────────────────────────── */
+.timeline-chapter-header {
+  text-align: center;
+  padding: 3rem 0 2rem;
+  position: relative;
+  z-index: 3;
+}
+
+.chapter-badge {
+  display: inline-block;
+  padding: 0.3em 1.2em;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.chapter-badge--rose {
+  background: rgba(232, 99, 122, 0.12);
+  color: var(--accent-rose);
+  border: 1px solid rgba(232, 99, 122, 0.25);
+}
+
+.chapter-badge--lavender {
+  background: rgba(168, 127, 206, 0.12);
+  color: var(--accent-lavender);
+  border: 1px solid rgba(168, 127, 206, 0.25);
+}
+
+.chapter-badge--gold {
+  background: rgba(212, 168, 83, 0.12);
+  color: var(--accent-gold);
+  border: 1px solid rgba(212, 168, 83, 0.25);
+}
+
+.chapter-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  font-weight: 300;
+  color: var(--text-primary);
+}
+
+/* ─────────────────────────────────────
+   JOURNEY — TIMELINE EXTRAS
+───────────────────────────────────────── */
+.timeline-dot--final {
+  width: 32px;
+  height: 32px;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 30px rgba(212,168,83,0.7);
+  background: var(--accent-gold);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.timeline-content--final {
+  border-color: rgba(212,168,83,0.3);
+  box-shadow: 0 8px 40px rgba(212,168,83,0.12);
+}
+
+/* ─────────────────────────────────────
+   JOURNEY — STATS SECTION
+───────────────────────────────────────── */
+.stats-section { padding: var(--section-gap) 0; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 1rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(20px);
+  text-align: center;
+  transition: all 0.3s var(--ease-spring);
+}
+
+.stat-item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(232, 99, 122, 0.3);
+  box-shadow: 0 12px 40px rgba(232, 99, 122, 0.12);
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 300;
+  color: var(--text-primary);
+  line-height: 1;
+  background: var(--gradient-aurora);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ─────────────────────────────────────
+   GALLERY — POLAROID WALL
+───────────────────────────────────────── */
+.polaroid-section { padding: var(--section-gap) 0; }
+
+.polaroid-wall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.polaroid {
+  --rotate: 0deg;
+  width: 200px;
+  background: white;
+  padding: 12px 12px 40px;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  transform: rotate(var(--rotate));
+  transition: all 0.4s var(--ease-spring);
+  cursor: pointer;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.06) translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  z-index: 5;
+}
+
+.polaroid-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.polaroid-emoji {
+  font-size: 4rem;
+  display: block;
+}
+
+.polaroid-caption {
+  font-family: 'Caveat', var(--font-display);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: #333;
+  text-align: center;
+  margin-top: 8px;
+  line-height: 1.3;
+  padding: 0 4px;
+}
+
+/* ─────────────────────────────────────
+   GALLERY — VIDEO CARDS
+───────────────────────────────────────── */
+.video-section { padding: var(--section-gap) 0; }
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.video-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-thumb {
+  position: relative;
+  aspect-ratio: var(--aspect, 16/9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.video-thumb-emoji {
+  font-size: 4rem;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+}
+
+.video-play-btn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  color: white;
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 0;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.video-card:hover .video-play-btn { opacity: 1; }
+
+.video-info {
+  padding: 1.25rem;
+}
+
+.video-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.video-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ─────────────────────────────────────
+   LETTER PAGE — ENVELOPE HINT
+───────────────────────────────────────── */
+.envelope-hint {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 1rem;
+  transition: opacity 0.4s;
+  animation: bounce-hint 2s ease-in-out infinite;
+}
+
+@keyframes bounce-hint {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ─────────────────────────────────────
+   FINALE — ORB BG
+───────────────────────────────────────── */
+.finale-orb-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.f-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: orb-float 12s ease-in-out infinite alternate;
+}
+
+.f-orb-a {
+  width: min(700px, 100vw);
+  height: min(700px, 100vw);
+  background: radial-gradient(circle, rgba(232,99,122,0.15), transparent 70%);
+  top: -15%;
+  left: -10%;
+  animation-duration: 14s;
+}
+
+.f-orb-b {
+  width: min(500px, 80vw);
+  height: min(500px, 80vw);
+  background: radial-gradient(circle, rgba(168,127,206,0.12), transparent 70%);
+  bottom: 5%;
+  right: -10%;
+  animation-duration: 18s;
+  animation-delay: -6s;
+}
+
+.f-orb-c {
+  width: min(400px, 70vw);
+  height: min(400px, 70vw);
+  background: radial-gradient(circle, rgba(212,168,83,0.1), transparent 70%);
+  top: 50%;
+  left: 40%;
+  animation-duration: 10s;
+  animation-delay: -3s;
+}
+
+/* ─────────────────────────────────────
+   FINALE — COUNTDOWN
+───────────────────────────────────────── */
+.finale-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2.5rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.finale-countdown-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.finale-countdown .countdown-display {
+  padding: 0;
+  background: none;
+  border: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* ─────────────────────────────────────
+   FINALE — FIREWORKS STAGE
+───────────────────────────────────────── */
+.interactive-section { padding: var(--section-gap) 0; }
+
+.fireworks-stage {
+  aspect-ratio: 16/7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  cursor: crosshair;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center,
+    rgba(232,99,122,0.06) 0%,
+    rgba(168,127,206,0.04) 40%,
+    transparent 70%
+  );
+  transition: box-shadow 0.3s;
+}
+
+.fireworks-stage:hover {
+  box-shadow: 0 0 60px rgba(232,99,122,0.15), var(--glass-shadow);
+}
+
+.stage-prompt {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  font-style: italic;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.stage-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* ─────────────────────────────────────
+   FINALE — WISHES SECTION
+───────────────────────────────────────── */
+.wishes-section { padding: var(--section-gap) 0; }
+
+.wishes-carousel {
+  max-width: 680px;
+  margin-inline: auto;
+  padding: 3rem 2.5rem;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  text-align: center;
+}
+
+.wish-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: 1.8;
+  max-width: 56ch;
+}
+
+.wish-nav {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.wish-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--glass-border);
+  border: 1px solid transparent;
+  transition: all 0.3s var(--ease-spring);
+  cursor: pointer;
+}
+
+.wish-dot:hover { background: var(--accent-rose); transform: scale(1.2); }
+.wish-dot.active {
+  background: var(--accent-rose);
+  transform: scale(1.3);
+  box-shadow: 0 0 8px rgba(232,99,122,0.5);
+}
+
+/* ─────────────────────────────────────
+   FINALE — FINAL MESSAGE
+───────────────────────────────────────── */
+.final-note-section { padding: var(--section-gap) 0; }
+
+.final-message {
+  max-width: 580px;
+  margin-inline: auto;
+  padding: 3.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.final-hearts {
+  font-size: 1.5rem;
+  color: var(--accent-rose);
+  letter-spacing: 0.3em;
+  display: block;
+}
+
+.final-message h2 {
+  font-family: var(--font-script);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: var(--accent-rose);
+  line-height: 1.2;
+}
+
+.final-message p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: var(--text-secondary);
+  line-height: 1.85;
+}
+
+.final-signature {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  align-items: center;
+}
+
+.final-sig-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.final-sig-name {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--text-primary);
+}
+
+/* ─────────────────────────────────────
+   FINALE — BACK TO START
+───────────────────────────────────────── */
+.back-to-start {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+  padding-bottom: var(--section-gap);
+}
+
+/* ─────────────────────────────────────
+   FINALE — CONTAINER
+───────────────────────────────────────── */
+.finale-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  text-align: center;
+  width: 100%;
+}
+
+/* ─────────────────────────────────────
+   RESPONSIVE FIXES
+───────────────────────────────────────── */
+@media (max-width: 768px) {
+  .chapters-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .polaroid-wall { gap: 1.25rem; }
+  .polaroid { width: 150px; }
+  .fireworks-stage { aspect-ratio: 16/10; }
+  .finale-actions { gap: 0.75rem; }
+  .final-message { padding: 2rem 1.5rem; }
+  .wishes-carousel { padding: 2rem 1.5rem; }
+  .page-cta-inner { padding: 2rem 1.5rem; }
+}
+
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .video-grid { grid-template-columns: 1fr; }
+  .timeline-line { display: none; }
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE FIX EXTRAS — Mobile (Added)
+   ═══════════════════════════════════════════════════════ */
+
+/* ─── Chapters grid ─── */
+@media (max-width: 600px) {
+  .chapters-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  .chapter-card {
+    padding: 1.5rem !important;
+  }
+}
+
+/* ─── Page CTA ─── */
+@media (max-width: 600px) {
+  .page-cta-inner {
+    padding: 2rem 1.25rem !important;
+  }
+
+  .page-cta-title {
+    font-size: clamp(1.4rem, 5vw, 2rem) !important;
+  }
+}
+
+/* ─── Chapter overview ─── */
+@media (max-width: 480px) {
+  .timeline-chapter-header {
+    padding: 2rem 0 1.5rem !important;
+  }
+}
+
+/* ─── Fix any element yang bisa overflow keluar layar HP ─── */
+@media (max-width: 768px) {
+  * {
+    max-width: 100%;
+  }
+
+  img, video {
+    height: auto !important;
+    max-width: 100% !important;
+  }
+
+  /* Cegah canvas overflow */
+  canvas {
+    max-width: 100vw !important;
+  }
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A secret letter — written from the heart, just for you." />
+  <title>The Letter | Happy Birthday 🌹</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="stylesheet" href="../css/extras.css" />
+</head>
+<body class="dark-mode" data-page="letter">
+
+  <div id="loading-screen" role="status" aria-label="Loading">
+    <div class="loader-inner">
+      <div class="loader-rose">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle class="loader-ring" cx="50" cy="50" r="45" />
+        </svg>
+        <span class="loader-heart" aria-hidden="true">♡</span>
+      </div>
+      <p class="loader-text">Unsealing the letter…</p>
+      <div class="loader-bar-track"><div class="loader-bar-fill" id="loader-bar"></div></div>
+    </div>
+  </div>
+
+  <div id="progress-bar" aria-hidden="true"></div>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Home">
+        <span class="logo-heart" aria-hidden="true">♡</span>
+        <span class="logo-text">Our Story</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="journey.html" class="nav-link">Journey</a></li>
+        <li><a href="gallery.html" class="nav-link">Memories</a></li>
+        <li><a href="letter.html" class="nav-link active" aria-current="page">Letter</a></li>
+        <li><a href="finale.html" class="nav-link">Celebrate</a></li>
+      </ul>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode">
+        <span class="theme-icon sun" aria-hidden="true">☀</span>
+        <span class="theme-icon moon" aria-hidden="true">☽</span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-hero" aria-label="Letter page hero">
+      <div class="hero-bg-orb orb-1" aria-hidden="true"></div>
+      <div class="hero-bg-orb orb-2" aria-hidden="true"></div>
+      <div class="container">
+        <div class="page-hero-content">
+          <p class="hero-eyebrow" data-aos="fade-down" data-aos-delay="200">
+            <span class="eyebrow-line"></span> From My Heart <span class="eyebrow-line"></span>
+          </p>
+          <h1 class="hero-title" data-aos="fade-up" data-aos-delay="300">
+            The <em>Letter</em>
+          </h1>
+          <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="450">
+            Setiap kata itu nyata. Dan setiap kata ini cuma buat kamu.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENVELOPE + LETTER -->
+    <section class="letter-section" aria-label="Secret letter">
+      <div class="container">
+
+        <!-- Envelope animation -->
+        <div class="envelope-scene" data-aos="fade-up">
+          <div class="envelope-large" id="envelope-large" role="button" tabindex="0" aria-label="Click to open the letter" aria-expanded="false">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+              <div class="envelope-seal">♡</div>
+              <!-- Letter peeks out when opened -->
+              <div class="letter-peek" aria-hidden="true">
+                <div class="letter-peek-lines">
+                  <div class="letter-peek-line" style="width:80%"></div>
+                  <div class="letter-peek-line" style="width:60%"></div>
+                  <div class="letter-peek-line" style="width:90%"></div>
+                  <div class="letter-peek-line" style="width:50%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="envelope-hint" id="envelope-hint" aria-hidden="true">Click to open ↑</p>
+        </div>
+
+        <div class="letter-container" id="letter-container" aria-live="polite">
+          <article class="letter-paper" role="article" aria-label="Birthday letter">
+
+            <p class="letter-date" id="letter-date"></p><h2 class="letter-salutation">My dearest,</h2>
+
+            <div class="letter-body">
+              <p>
+                Aku udah mikirin gimana cara mulai nulis ini dari lama banget. Gak ada kata-kata yang sempurna — only honest ones. 
+                Jadi, ini dia yang jujur dari hatiku.
+              </p>
+              <p>
+                Kamu datang ke hidupku dan rearranged everything. Bukan dengan cara yang berantakan — tapi kayak cara sinar matahari 
+                mengubah suasana sebuah ruangan. Tiba-tiba semuanya terasa lebih hangat, lebih jelas, dan lebih hidup. Aku gak pernah sadar seberapa abu-abunya hidup aku dulu, sampai kamu datang bawa warna.
+              </p>
+              <p>
+                Kita punya waktu dua tahun. Dua tahun yang penuh, indah, gak sempurna, tapi nyata. Terus kita sempat ngelewatin delapan bulan lebih belajar rasanya pas orang paling penting di hidup kita malah gak ada di sisi kita. Aku gak mau romantisasi itu. It was hard. Rasanya sepi banget dengan cara yang gak pernah aku bayangkan sebelumnya.
+              </p>
+              <p>
+                Tapi ada satu hal yang sekarang aku tahu dan dulu gak aku pahami: some people you lose and eventually forget. Tapi ada juga orang yang meninggalkan ruang tersendiri di hidup kita yang gak akan pernah bisa diisi sama orang lain. You were always the second kind.
+              </p>
+              <p>
+                Waktu kamu kembali — waktu kita kembali — aku bikin janji kecil ke diri aku sendiri. Untuk mencintai kamu dengan lebih baik. 
+                Untuk lebih sabar, lebih ada buat kamu, dan lebih berani ngomongin hal-hal sulit secara langsung daripada dipendam sendiri sampai jadi dinding pembatas. To choose you, every single day, on purpose.
+              <p>
+                Dan aku pengen kamu tahu: I am so grateful — bukan cuma karena kamu ada di sini, tapi karena kamu ada di sini lagi. 
+                Karena kamu percaya sama hubungan ini buat mencoba lagi. Karena kamu udah melihat semuanya dan tetap memilih kita.
+              </p>
+              <p>
+                Today is your birthday.Seluruh dunia ikut merayakan fakta bahwa kamu lahir — dan jujur, emang harusnya begitu. Karena dunia ini bener-bener jadi tempat yang lebih baik, lebih lembut, dan lebih cerah semenjak ada kamu di dalamnya. I know this from experience.
+              </p>
+              <p>
+                So, happy birthday, love. Happy birthday a thousand times. Aku berharap hari ini terasa sepesial seperti layaknya diri kamu yang berharga. Semoga tahun ini baik sama kamu, murah hati, dan penuh dengan hal-hal yang bikin kamu bahagia. Dan aku berharap — lebih dari apa pun — kapan pun kamu merasa ragu, capek, atau merasa kecil, kamu bakal selalu ingat: someone out here thinks you are absolutely extraordinary.
+              </p>
+              <p>
+                That someone is me. It's always been me.
+              </p>
+            </div>
+
+            <p class="letter-signature">Forever yours,<br>Your Person ♡</p>
+
+            <div class="letter-ps">
+              <strong>P.S.</strong> Aku udah bikin daftar. delapan puluh delapan alasan kenapa aku sayang banget sama kamu. Karena kalau cuma satu gak akan cukup, dan kalau seribu rasanya baru permulaan. Scroll down and find yourself.
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="reasons-section" id="reasons" aria-label="100 reasons I love you">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-tag">With Love</span>
+          <h2 class="section-title">88 Reasons I Love You</h2>
+          <p class="section-desc">Daftar ini awalnya cuma iseng tantangan buat diriku sendiri. Tapi lama-lama, aku gak bisa berhenti menghitung.</p>
+        </div>
+
+        <div class="reasons-grid" id="reasons-grid" role="list" aria-label="100 reasons">
+          </div>
+      </div>
+    </section>
+
+    <section class="page-cta-section" aria-label="Navigation to finale">
+      <div class="container">
+        <div class="page-cta-inner glass-card" data-aos="fade-up">
+          <p class="page-cta-label">The Final Chapter</p>
+          <h2 class="page-cta-title">Time to Celebrate 🎂</h2>
+          <p class="page-cta-desc">Confetti, kembang api, dan semua kebahagiaan yang layak kamu dapatkan.</p>
+          <a href="finale.html" class="btn btn-gold btn-large">
+            🎉 Let's Celebrate!
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p class="footer-text">Made with <span aria-label="love">♡</span> — for you, always.</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="../index.html">Home</a>
+        <a href="journey.html">Journey</a>
+        <a href="gallery.html">Memories</a>
+        <a href="finale.html">Celebrate</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/loading.js"></script>
+  <script src="../js/particles.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/reasons.js"></script>
+  <script src="../js/letter.js"></script>
+</body>
+</html>

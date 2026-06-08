@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A birthday celebration made with love — for the one who found their way back." />
+  <meta name="theme-color" content="#fff0f5" />
+  <title>Happy Birthday, Syifa Salsabila</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+
+  <style>
+    :root {
+      --pink-main: #ff85a2;      /* Pink cerah estetik */
+      --pink-soft: #fff0f5;      /* Background soft pastel pink */
+      --pink-light: #ffb3c6;     /* Pink muda untuk border/badge */
+      --pink-deep: #ff4d6d;      /* Pink tegas untuk teks/hover */
+      --text-dark: #4a2831;      /* Warna teks cokelat gelap biar kontras & lembut */
+      --glass-white: rgba(255, 255, 255, 0.75);
+    }
+
+    /* Force reset background agar tidak overwrite dari CSS global lama */
+    body.dark-mode, body {
+      background-color: var(--pink-soft) !important;
+      background-image: none !important;
+      color: var(--text-dark) !important;
+    }
+
+    /* Fix Navbar Glassmorphic */
+    #main-nav {
+      background: var(--glass-white) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border-bottom: 1px solid rgba(255, 133, 162, 0.2) !important;
+    }
+    .nav-logo, .logo-text, .nav-link {
+      color: var(--text-dark) !important;
+    }
+    .nav-link.active {
+      color: var(--pink-deep) !important;
+      font-weight: bold;
+    }
+
+    /* Hero Section Flex Grid Layout - Rapi & Gak Tumpang Tindih */
+    .section-hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--pink-soft) !important;
+      padding: 100px 8vw 60px 8vw;
+      box-sizing: border-box;
+      gap: 40px;
+      overflow: hidden;
+    }
+
+    /* Efek Soft Background */
+    .hero-bg-custom {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/images/P.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.95) opacity(0.08);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-overlay-custom {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(255,240,245,0.2) 0%, var(--pink-soft) 80%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Konten Teks Sebelah Kiri */
+    .hero-content-custom {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      max-width: 50vw;
+      text-align: left;
+    }
+
+    .badge-custom {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--pink-light);
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--pink-deep);
+      margin-bottom: 24px;
+      box-shadow: 0 4px 15px rgba(255, 133, 162, 0.1);
+    }
+
+    .badge-dot-custom {
+      width: 6px; height: 6px;
+      background: var(--pink-main);
+      border-radius: 50%;
+    }
+
+    .title-custom {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--text-dark);
+    }
+
+    .title-custom .highlight-pink {
+      color: var(--pink-deep);
+      font-style: italic;
+    }
+
+    .title-custom .sub-name {
+      color: var(--pink-main);
+      font-size: 0.8em;
+      font-style: italic;
+      display: block;
+      margin-top: 5px;
+    }
+
+    .subtitle-custom {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+      color: var(--text-dark);
+      opacity: 0.9;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    .subtitle-custom em {
+      color: var(--pink-deep);
+      font-style: normal;
+      font-weight: 600;
+      background: rgba(255, 77, 109, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Tombol Aksi */
+    .cta-group-custom {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pink-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: var(--pink-main) !important;
+      color: #fff !important;
+      border: none !important;
+      border-radius: 100px !important;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(255, 133, 162, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .btn-pink-primary:hover {
+      transform: translateY(-2px);
+      background: var(--pink-deep) !important;
+      box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+    }
+
+    .btn-pink-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: rgba(255, 255, 255, 0.9) !important;
+      color: var(--text-dark) !important;
+      border: 1px solid var(--pink-light) !important;
+      border-radius: 100px !important;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-pink-secondary:hover {
+      border-color: var(--pink-main) !important;
+      color: var(--pink-deep) !important;
+      transform: translateY(-2px);
+      background: #fff !important;
+    }
+
+    /* Bingkai Foto Sisi Kanan Kubah Sempurna */
+    .hero-photo-container {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      max-width: 40vw;
+    }
+
+    .hero-photo-frame-custom {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 3/4;
+      border-radius: 200px 200px 40px 40px;
+      overflow: hidden;
+      border: 6px solid #ffffff;
+      box-shadow: 0 15px 40px rgba(255, 133, 162, 0.2);
+      background: #fff;
+    }
+
+    .hero-photo-frame-custom img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    /* Scroll Hint */
+    .scroll-hint-custom {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.6;
+    }
+
+    .scroll-hint-custom span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+    }
+
+    .scroll-hint-line {
+      width: 2px; height: 30px;
+      background: linear-gradient(180deg, var(--pink-main), transparent);
+    }
+
+    /* Styling Tambahan untuk Tombol Player Musik biar Match sama Tema Pink */
+    .music-player .play-btn {
+      background: var(--pink-main) !important;
+      color: white !important;
+    }
+    .music-player .play-btn:hover {
+      background: var(--pink-deep) !important;
+    }
+    .progress-bar-fill {
+      background: var(--pink-main) !important;
+    }
+    .playlist-item.active-song {
+      color: var(--pink-deep) !important;
+      font-weight: bold;
+    }
+
+    /* Sections Utama Samakan Warnanya */
+    .section-countdown, .section-teaser, .section-music, .section-reasons, .section-letter-cta, .section-finale-cta {
+      background: var(--pink-soft) !important;
+      color: var(--text-dark) !important;
+      padding: 90px 0;
+    }
+
+    .glass-card, .countdown-wrapper {
+      background: rgba(255, 255, 255, 0.85) !important;
+      border: 1px solid rgba(255, 133, 162, 0.2) !important;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(255, 133, 162, 0.06);
+      color: var(--text-dark) !important;
+    }
+
+    .section-title, h2, h3 {
+      color: var(--text-dark) !important;
+    }
+
+    .section-tag {
+      background: rgba(255, 133, 162, 0.12) !important;
+      color: var(--pink-deep) !important;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+    }
+
+    .birthday-badge {
+      background: var(--pink-main) !important;
+      color: white !important;
+      padding: 10px 20px;
+      border-radius: 100px;
+      display: inline-block;
+    }
+
+    /* Fix nav mobile background biar match tema pink */
+    @media (max-width: 768px) {
+      .nav-links {
+        background: rgba(255, 245, 248, 0.98) !important;
+      }
+    }
+
+    /* Responsive untuk Tablet / HP */
+    @media (max-width: 992px) {
+      .section-hero {
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 120px;
+        text-align: center;
+        gap: 50px;
+      }
+      .hero-content-custom {
+        max-width: 100%;
+        text-align: center;
+      }
+      .hero-photo-container {
+        max-width: 100%;
+        justify-content: center;
+      }
+      .hero-photo-frame-custom {
+        max-width: 280px;
+      }
+      .cta-group-custom {
+        justify-content: center;
+      }
+    }
+
+    /* HP kecil (< 480px) */
+    @media (max-width: 480px) {
+      .section-hero {
+        padding-top: 90px;
+        padding-inline: 1rem;
+        gap: 28px;
+      }
+      .hero-photo-frame-custom {
+        max-width: 180px;
+        width: 180px;
+      }
+      .title-custom {
+        font-size: clamp(1.6rem, 6.5vw, 2.2rem) !important;
+      }
+      .subtitle-custom {
+        font-size: 0.88rem;
+        line-height: 1.7;
+      }
+      .btn-pink-primary,
+      .btn-pink-secondary {
+        padding: 11px 20px !important;
+        font-size: 0.85rem !important;
+      }
+      .badge-custom {
+        font-size: 0.72rem;
+        padding: 5px 12px;
+      }
+    }
+  </style>
+</head>
+<body class="dark-mode" data-page="landing">
+
+  <div id="loading-screen" role="status" aria-label="Loading birthday experience">
+    <div class="loader-inner">
+      <div class="loader-rose">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle class="loader-ring" cx="50" cy="50" r="45" />
+        </svg>
+        <span class="loader-heart" aria-hidden="true">♡</span>
+      </div>
+      <p class="loader-text">
+        Hold on bentar ya sayang, lagi nyiapin something special buat kamu... 💖✨
+      </p>
+      <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="progress-bar" aria-hidden="true"></div>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Home">
+        <span class="logo-heart" aria-hidden="true">♡</span>
+        <span class="logo-text">Our Story</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+        <li><a href="pages/journey.html" class="nav-link">Journey</a></li>
+        <li><a href="pages/gallery.html" class="nav-link">Memories</a></li>
+        <li><a href="pages/letter.html" class="nav-link">Letter</a></li>
+        <li><a href="pages/finale.html" class="nav-link">Celebrate</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section id="hero" class="section-hero" aria-label="Birthday greeting">
+      <div class="hero-bg-custom"></div>
+      <div class="hero-overlay-custom"></div>
+
+      <div class="hero-content-custom" data-aos="fade-right" data-aos-duration="1000">
+        <div class="badge-custom">
+          <div class="badge-dot-custom"></div>
+          Happy Birthday, My Favorite Person 🎀
+        </div>
+
+        <h1 class="title-custom" id="hero-title">
+          Happy <span class="highlight-pink">Birthday,</span>
+          <span class="sub-name" id="hero-name">Syifa Salsabila ❤️</span>
+        </h1>
+
+        <p class="subtitle-custom">
+          Dua tahun bareng kamu, isinya kalau ga ketawa random ya dengerin kamu ngambek gemes.<br/>
+          Tapi honestly aku ga pernah bosen. Dan <em>8 bulan kemarin</em> hit different sih, bikin aku sadar — yang paling berat tuh bukan seberapa jauh jaraknya, tapi gmn tiap hari ngebayangin muka kamu tapi ga bisa langsung ketemu. Tapi sekarang? I'm not gonna let you go again. ❤️
+        </p>
+
+        <div class="cta-group-custom">
+          <a href="pages/letter.html" class="btn-pink-primary">💌 Open Letter</a>
+          <a href="pages/gallery.html" class="btn-pink-secondary">📸 Our Memories</a>
+        </div>
+      </div>
+
+      <div class="hero-photo-container" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
+        <div class="hero-photo-frame-custom">
+          <img src="assets/images/L.jpg" alt="Syifa Salsabila" />
+        </div>
+      </div>
+
+      <div class="scroll-hint-custom" aria-hidden="true">
+        <div class="scroll-hint-line"></div>
+        <span>scroll down</span>
+      </div>
+    </section>
+
+    <section id="countdown-section" class="section-countdown" aria-label="Hari Spesial Kamu">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-tag">🎂 Your Special Day</span>
+          <h2 class="section-title">Happy Birthday, Sayang ❤️</h2>
+          <p class="section-desc">
+            After all the ups and downs yang udah kita lewati, I'm so grateful karena hari ini aku masih bisa nemenin kamu and celebrate your special day.
+          </p>
+        </div>
+    
+        <div class="countdown-wrapper" data-aos="fade-up" data-aos-delay="200" style="padding: 40px; text-align: center;">
+          <h1 class="birthday-badge"> 09 Juni 2026 </h1>
+          <h3 class="birthday-title" style="margin-top: 20px;">Today Is All About You ✨</h3>
+          <p class="countdown-caption" style="margin-top: 15px; line-height: 1.8;">
+            Semoga semua wishlist dan doa baik yang kamu simpan pelan-pelan manifested ya. Semoga selalu sehat, happy, dan surrounded by people yang tulus sayang sama lo. Dan please, jangan sampai senyum kamu hari ini ilang sampai besok, lusa, dan seterusnya. You deserve all the happiness. ❤️
+          </p>
+        </div>
+      </div>
+    </section>
+    
+    <section id="story-teaser" class="section-teaser" aria-label="Cuplikan Cerita Kita">
+      <div class="container">
+        <div class="teaser-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+          <article class="teaser-card glass-card" data-aos="fade-up" data-aos-delay="0" style="padding: 30px;">
+            <div class="card-icon" style="font-size: 2rem; margin-bottom: 15px;">🌷</div>
+            <h3 class="card-title">2 Years Together</h3>
+            <p class="card-body" style="margin: 15px 0; line-height: 1.6;">Dua tahun penuh core memories, tawa random, dan moments yang gak akan pernah terganti di hidup aku.</p>
+            <a href="pages/journey.html#chapter-1" class="card-link" style="color: var(--pink-deep); font-weight: 500; text-decoration: none;">Where It All Started →</a>
+          </article>
+    
+          <article class="teaser-card glass-card" data-aos="fade-up" data-aos-delay="150" style="padding: 30px;">
+            <div class="card-icon" style="font-size: 2rem; margin-bottom: 15px;">🌙</div>
+            <h3 class="card-title">8 Months Apart</h3>
+            <p class="card-body" style="margin: 15px 0; line-height: 1.6;">Kita emang sempat jalan masing-masing. Tapi turns out, hati ini emang gak pernah bener-bener bisa pergi dari kamu.</p>
+            <a href="pages/journey.html#chapter-2" class="card-link" style="color: var(--pink-deep); font-weight: 500; text-decoration: none;">The Plot Twist →</a>
+          </article>
+    
+          <article class="teaser-card glass-card" data-aos="fade-up" data-aos-delay="300" style="padding: 30px;">
+            <div class="card-icon" style="font-size: 2rem; margin-bottom: 15px;">💖</div>
+            <h3 class="card-title">Back Together</h3>
+            <p class="card-body" style="margin: 15px 0; line-height: 1.6;">Dari sejuta kemungkinan, semesta bawa kita balik lagi. And this time, aku mau jagain kamu terus.</p>
+            <a href="pages/journey.html#chapter-3" class="card-link" style="color: var(--pink-deep); font-weight: 500; text-decoration: none;">Our New Chapter →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+        <!-- MUSIC PLAYER -->
+        <section id="music-section" class="section-music" aria-label="Playlist kita">
+          <div class="container">
+            <div class="section-header" data-aos="fade-up">
+              <span class="section-tag">🎵 Playlist</span>
+              <h2 class="section-title">Lagu-lagu yang <em>Kita Banget</em></h2>
+            </div>
+    
+            <div class="music-player glass-card" data-aos="fade-up" data-aos-delay="200" role="region" aria-label="Pemutar musik">
+              <div class="player-album-art" aria-hidden="true">
+                <div class="album-disc" id="album-disc">
+                  <div class="disc-inner">
+                    <span class="disc-heart">♪</span>
+                  </div>
+                </div>
+              </div>
+    
+              <div class="player-info">
+                <div class="player-meta">
+                  <p class="player-song-title" id="player-title">Perfect</p>
+                  <p class="player-artist" id="player-artist">Ed Sheeran</p>
+                </div>
+    
+                <div class="player-progress" role="group" aria-label="Progress lagu">
+                  <span class="time-current" id="time-current">0:00</span>
+                  <div class="progress-track" id="progress-track" role="slider" aria-label="Progress" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-fill" id="progress-fill"></div>
+                    <div class="progress-thumb" id="progress-thumb"></div>
+                  </div>
+                  <span class="time-total" id="time-total">0:00</span>
+                </div>
+    
+                <div class="player-controls" role="group" aria-label="Kontrol">
+                  <button class="ctrl-btn" id="btn-prev" aria-label="Lagu sebelumnya">⏮</button>
+                  <button class="ctrl-btn ctrl-play" id="btn-play" aria-label="Play / pause">▶</button>
+                  <button class="ctrl-btn" id="btn-next" aria-label="Lagu berikutnya">⏭</button>
+                </div>
+    
+                <div class="player-playlist" id="playlist" role="list" aria-label="Daftar lagu"></div>
+              </div>
+            </div>
+    
+            <audio id="audio-player" preload="none" aria-hidden="true"></audio>
+          </div>
+        </section>
+    
+    <section id="reasons-section" class="section-reasons" aria-label="Reasons I love you">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up" style="text-align: center; margin-bottom: 40px;">
+          <span class="section-tag">Facts</span>
+          <h2 class="section-title" style="margin-top: 15px;">Why I Love You</h2>
+        </div>
+
+        <div class="reasons-marquee" aria-label="Scrolling reasons" data-aos="fade-up" data-aos-delay="200">
+          <div class="marquee-track" id="marquee-track-1" aria-hidden="true"></div>
+        </div>
+
+        <div class="reasons-cta" data-aos="fade-up" data-aos-delay="400" style="text-align: center; margin-top: 30px;">
+          <a href="pages/letter.html#reasons" class="btn-pink-primary">
+            See Why I Adore You ❤️
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="letter-cta" class="section-letter-cta" aria-label="Secret letter invitation">
+      <div class="container" style="max-width: 800px; margin: 0 auto;">
+        <div class="letter-cta-inner glass-card" data-aos="fade-up" style="padding: 40px; text-align: center;">
+          <div class="letter-cta-text">
+            <h2>Masih Ada Pesan Khusus Buat Kamu 💌</h2>
+            <p style="margin: 15px 0; line-height: 1.8;">
+              Sebelum kita move on ke kejutan berikutnya, aku pengen kamu baca deep talk/surat kecil yang bener-bener aku tulis straight from the heart.
+            </p>
+            <a href="pages/letter.html" class="btn-pink-primary">
+              Read My Letter ❤️
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="finale-cta" class="section-finale-cta" aria-label="Birthday celebration finale">
+      <div class="container" style="text-align: center;">
+        <div class="finale-content" data-aos="fade-up">
+          <h2 class="finale-title">One Last Thing For You ❤️</h2>
+          <p class="finale-sub" style="margin: 20px 0; opacity: 0.9;">
+            Setelah semua kenangan, cerita lama, dan surat yang kamu baca... now it's time to fully enjoy your day!
+          </p>
+          <a href="pages/finale.html" class="btn-pink-primary" style="font-size: 1.1rem; padding: 16px 40px;">
+            🎂 Unlock Your Surprise!
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo" style="padding: 40px 0; text-align: center; border-top: 1px solid rgba(255,133,162,0.1);">
+    <div class="container">
+      <p class="footer-text">Made with <span aria-label="love">♡</span> — for you, always.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script src="js/utils.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/loading.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/music-player.js"></script>
+  <script src="js/reasons.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/cursor-hearts.js"></script>
+</body>
+</html>
